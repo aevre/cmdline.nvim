@@ -655,6 +655,37 @@ end
 assert(dispatch("popupmenu_hide"))
 drain()
 assert(#vim.api.nvim_list_wins() == baseline)
+vim.api.nvim_get_mode = function()
+	return { mode = "ic", blocking = false }
+end
+assert(
+	dispatch(
+		"popupmenu_show",
+		{ { "call_parentheses" }, { "collapse_simple_statement" } },
+		0,
+		3,
+		5,
+		0
+	)
+)
+drain()
+local insert_pum
+for _, win in ipairs(vim.api.nvim_list_wins()) do
+	if vim.api.nvim_win_get_config(win).zindex == 201 then
+		insert_pum = win
+	end
+end
+assert(
+	insert_pum
+		and vim.api.nvim_buf_get_lines(vim.api.nvim_win_get_buf(insert_pum), 0, 1, false)[1]
+			== "call_parentheses"
+)
+assert(dispatch("popupmenu_select", 1))
+drain()
+assert(dispatch("popupmenu_hide"))
+drain()
+assert(not vim.api.nvim_win_is_valid(insert_pum))
+vim.api.nvim_get_mode = get_mode
 assert(dispatch("cmdline_block_show", { { { 0, "pending block" } } }))
 assert(dispatch("cmdline_block_append", { { { 0, " pending append" } } }))
 assert(dispatch("cmdline_block_hide"))
@@ -663,12 +694,20 @@ assert(#vim.api.nvim_list_wins() == baseline)
 cmdline.setup()
 
 local error_hl = vim.api.nvim_get_hl_id_by_name("ErrorMsg")
+assert(dispatch("msg_show", "completion", { { 0, "Pattern not found" } }, false))
+assert(dispatch("msg_show", "completion", { { 0, "match 1 of 30" } }, false))
+drain()
+assert(#vim.api.nvim_list_wins() == baseline)
 local received_search_failure = {}
 local original_search_notify = vim.notify
 vim.notify = function(text, level, opts)
 	received_search_failure[#received_search_failure + 1] =
 		{ text = text, level = level, opts = opts }
 end
+assert(dispatch("msg_show", "completion", { { 0, "Pattern not found" } }, false))
+assert(dispatch("msg_show", "completion", { { 0, "match 1 of 30" } }, false))
+drain()
+assert(#received_search_failure == 0)
 assert(dispatch("msg_show", "search_cmd", { { 0, "/foo" } }, false, false, false) == nil)
 assert(
 	dispatch(

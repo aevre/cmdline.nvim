@@ -398,7 +398,6 @@ local function should_notify_message(kind)
 		"lua_error",
 		"rpc_error",
 		"wmsg",
-		"completion",
 		"quickfix",
 		"search_cmd",
 		"shell_cmd",
@@ -444,6 +443,9 @@ function M.handle(event, ...)
 		local replace_last, append, id = args[3], args[5], args[6]
 		if kind == "search_cmd" then
 			return
+		end
+		if kind == "completion" then
+			return true
 		end
 		if kind == "shell_cmd" then
 			local previous = forwarded_messages[#forwarded_messages]

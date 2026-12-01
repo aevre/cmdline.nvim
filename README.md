@@ -122,7 +122,7 @@ vim.opt.guicursor = {
 
 Ordinary messages are sent through `vim.notify()` with error and warning levels preserved. UI2 updates received before the scheduled flush are merged by message ID, `replace_last`, and `append`, so a file write sends only its final message. Notifications include a stable, namespaced `opts.id` for providers that support updates; providers that ignore it may show later updates as separate notifications. `:messages` and `g<` use the built-in scrollable history window. These destinations are fixed; there are no `view`, `view_error`, `view_warn`, or `view_history` options.
 
-Errors and warnings retain their log levels. Search counts are virtual text, not notifications. Configure their format, placement, and highlights with `messages.search_count`:
+Errors and warnings retain their log levels. Insert-completion status messages such as `match 1 of 30` and `Pattern not found` are consumed, not forwarded as notifications. Search counts are virtual text, not notifications. Configure their format, placement, and highlights with `messages.search_count`:
 
 ```lua
 messages = {
