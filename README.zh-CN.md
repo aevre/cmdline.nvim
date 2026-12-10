@@ -1,6 +1,6 @@
 # cmdline.nvim
 
-基于 Neovim 0.12+ 原生 UI2 和 `vim.ui_attach()` 的轻量命令行界面。
+基于 Neovim 0.13+ 原生 UI2 和 `vim.ui_attach()` 的轻量命令行界面。
 
 `cmdline.nvim` 将命令行输入渲染到浮动窗口中；没有外部补全后端接管时，显示 popupmenu；普通消息则通过 `vim.notify()` 路由。
 
@@ -18,7 +18,7 @@
 
 ## 要求
 
-- Neovim 0.12 或更新版本。
+- Neovim 0.13 或更新版本。
 - 支持浮动窗口的 UI。UI2 仍是实验性功能，事件细节可能随 Neovim 版本变化。
 
 ## 安装

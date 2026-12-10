@@ -1,6 +1,6 @@
 # cmdline.nvim
 
-A small Neovim 0.12+ command-line UI built on native UI2 and `vim.ui_attach()`.
+A small Neovim 0.13+ command-line UI built on native UI2 and `vim.ui_attach()`.
 
 `cmdline.nvim` renders command-line input in a floating window, displays the popupmenu when no external completion backend owns it, and routes ordinary messages through `vim.notify()`.
 
@@ -18,7 +18,7 @@ A small Neovim 0.12+ command-line UI built on native UI2 and `vim.ui_attach()`.
 
 ## Requirements
 
-- Neovim 0.12 or newer.
+- Neovim 0.13 or newer.
 - A UI that supports floating windows. UI2 is experimental, so event details may change with Neovim.
 
 ## Installation
