@@ -694,8 +694,17 @@ assert(#vim.api.nvim_list_wins() == baseline)
 cmdline.setup()
 
 local error_hl = vim.api.nvim_get_hl_id_by_name("ErrorMsg")
-assert(dispatch("msg_show", "completion", { { 0, "Pattern not found" } }, false))
-assert(dispatch("msg_show", "completion", { { 0, "match 1 of 30" } }, false))
+assert(
+	dispatch(
+		"msg_show",
+		"progress",
+		{ { 0, "match 1 of 30" } },
+		false,
+		false,
+		false,
+		"nvim.completion"
+	)
+)
 drain()
 assert(#vim.api.nvim_list_wins() == baseline)
 local received_search_failure = {}
@@ -704,8 +713,28 @@ vim.notify = function(text, level, opts)
 	received_search_failure[#received_search_failure + 1] =
 		{ text = text, level = level, opts = opts }
 end
-assert(dispatch("msg_show", "completion", { { 0, "Pattern not found" } }, false))
-assert(dispatch("msg_show", "completion", { { 0, "match 1 of 30" } }, false))
+assert(
+	dispatch(
+		"msg_show",
+		"progress",
+		{ { 0, "match 1 of 30" } },
+		false,
+		false,
+		false,
+		"nvim.completion"
+	)
+)
+assert(
+	dispatch(
+		"msg_show",
+		"progress",
+		{ { 0, "Pattern not found" } },
+		false,
+		false,
+		false,
+		"nvim.completion"
+	)
+)
 drain()
 assert(#received_search_failure == 0)
 assert(dispatch("msg_show", "search_cmd", { { 0, "/foo" } }, false, false, false) == nil)
