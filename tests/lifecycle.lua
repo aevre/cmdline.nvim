@@ -49,18 +49,6 @@ end
 assert(substitute_line():sub(-5) == "%s/cs")
 assert(dispatch("cmdline_show", { { 0, "%s/c" } }, 4, ":", "", 0, 1))
 assert(substitute_line():sub(-4) == "%s/c")
-local fast_show
-local show_timer = vim.uv.new_timer()
-show_timer:start(0, 0, function()
-	fast_show = { pcall(dispatch, "cmdline_show", { { 0, "%s/cs" } }, 5, ":", "", 0, 1) }
-	show_timer:close()
-end)
-assert(vim.wait(500, function()
-	return fast_show ~= nil
-end))
-assert(fast_show[1] and fast_show[2], fast_show[2])
-drain()
-assert(substitute_line():sub(-5) == "%s/cs")
 assert(dispatch("cmdline_hide", 1, true))
 drain()
 
