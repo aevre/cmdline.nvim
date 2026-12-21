@@ -34,6 +34,36 @@ assert(dispatch("cmdline_hide", 1, false))
 drain()
 assert(#vim.api.nvim_list_wins() == baseline)
 
+-- Preview can draw before scheduled work runs, so the new text must be ready now.
+assert(dispatch("cmdline_show", { { 0, "%s/cs" } }, 5, ":", "", 0, 1))
+local substitute_win
+for _, win in ipairs(vim.api.nvim_list_wins()) do
+	if vim.api.nvim_win_get_config(win).relative ~= "" then
+		substitute_win = win
+	end
+end
+assert(substitute_win)
+local function substitute_line()
+	return vim.api.nvim_buf_get_lines(vim.api.nvim_win_get_buf(substitute_win), 0, 1, false)[1]
+end
+assert(substitute_line():sub(-5) == "%s/cs")
+assert(dispatch("cmdline_show", { { 0, "%s/c" } }, 4, ":", "", 0, 1))
+assert(substitute_line():sub(-4) == "%s/c")
+local fast_show
+local show_timer = vim.uv.new_timer()
+show_timer:start(0, 0, function()
+	fast_show = { pcall(dispatch, "cmdline_show", { { 0, "%s/cs" } }, 5, ":", "", 0, 1) }
+	show_timer:close()
+end)
+assert(vim.wait(500, function()
+	return fast_show ~= nil
+end))
+assert(fast_show[1] and fast_show[2], fast_show[2])
+drain()
+assert(substitute_line():sub(-5) == "%s/cs")
+assert(dispatch("cmdline_hide", 1, true))
+drain()
+
 assert(dispatch("cmdline_show", { { 0, "echo input(" } }, 11, ":", "", 0, 1))
 drain()
 local nested_win
