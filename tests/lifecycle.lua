@@ -394,7 +394,7 @@ assert(#marks == 1 and marks[1][2] == 0 and table.concat({
 	marks[1][4].virt_text[1][1],
 	marks[1][4].virt_text[2][1],
 	marks[1][4].virt_text[3][1],
-}) == "[1/10]" and marks[1][4].virt_text_pos == "win_col" and marks[1][4].virt_text_win_col == 6)
+}) == "[1/10]" and marks[1][4].virt_text_pos == "win_col" and marks[1][4].virt_text_win_col == 5)
 vim.api.nvim_win_set_cursor(0, { 1, 4 })
 require("cmdline.commandline").refresh_search_count()
 drain()

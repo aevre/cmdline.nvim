@@ -240,9 +240,6 @@ end
 local forwarding_message = false
 
 local function default_notify()
-	if vim.notify == vim.api.nvim_notify then
-		return true
-	end
 	local info = debug.getinfo(vim.notify, "S")
 	return info and info.source:match("vim/_core/editor$") ~= nil
 end
